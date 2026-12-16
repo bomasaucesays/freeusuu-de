@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),app=$('#app'),testing=location.search==='?test',saved=(()=>{try{return JSON.parse(localStorage.getItem('taalstudio-course-de')||'{}')}catch{return {}}})();
 window.report=s=>{document.body.innerText=s;document.title='Test klaar'};let li=saved.last||0,idx=0,ch=lessons[li].chapter,search='',audio=new Audio(),done=false,answer=null,solution='',activeField,autoTest=false;
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const fmt=s=>esc(s).replace(/&lt;(\/?(?:i|b|u)|br\s*\/?)&gt;/gi,'<$1>').replace(/\n/g,'<br>').replace(/\[([kh])\](.*?)\[\/\1\]/gs,(_,k,t)=>'<b>'+t.split('|').map(s=>s.trim()).find(Boolean)||''+'</b>');
+const fmt=s=>esc(s).replace(/&lt;(\/?(?:i|b|u)|br\s*\/?)&gt;/gi,'<$1>').replace(/\n/g,'<br>').replace(/\[([kh])\](.*?)\[\/\1\]/gs,(_,k,t)=>'<b>'+(t.split('|').map(s=>s.trim()).find(Boolean)||'')+'</b>');
 const d=k=>D[k]||{},raw=(k,l='en')=>d(k)[l]||d(k)[l==='en'?'ru':'en']||'',tx=(k,l)=>fmt(raw(k,l)),ru=k=>tx(k,'ru');
 const plain=s=>String(s||'').replace(/<[^>]+>|\[\/?[kh]\]/gi,'').trim(),norm=s=>plain(s).normalize('NFC').toLowerCase().replace(/ё/g,'е').replace(/[\u0301.,!?:;«»"“”]/g,'').replace(/\s+/g,' ').trim();
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
